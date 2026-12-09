@@ -1,0 +1,3 @@
+[submodule "vendor/tree.js"]
+	path = vendor/tree.js
+	url = https://github.com/sygnaltech/tree.js

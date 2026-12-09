@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>3js-env · tree.js WebXR garden</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="status">Loading…</div>
+    <button id="toggle-panel" aria-label="Show or hide the panel">Panel</button>
+    <aside id="panel">
+      <h1>Garden</h1>
+      <p class="hint">Tap the lawn to plant. Tap a plant to select it. Drag to look around.</p>
+      <label>Plant <select id="species"></select></label>
+      <label>Style <select id="style"></select></label>
+      <label>Size
+        <select id="scale"><option value="real">Real size</option><option value="garden">Garden (trees 4–8 m)</option></select>
+      </label>
+      <fieldset>
+        <legend id="selected">Tap a plant to select it</legend>
+        <label>Growth <input id="growth" type="range" min="0" max="1" step="0.001" value="0" /></label>
+        <button id="remove">Remove</button>
+      </fieldset>
+      <label>Season <span id="season-label"></span><input id="season" type="range" min="0" max="0.999" step="0.001" /></label>
+      <label>Wind <input id="wind" type="range" min="0" max="1" step="0.01" /></label>
+      <label>Grow time <span id="grow-seconds-label"></span><input id="grow-seconds" type="range" min="5" max="300" step="5" /></label>
+      <label>Sun height <input id="sun" type="range" min="2" max="85" step="1" /></label>
+      <div class="row">
+        <label class="check"><input id="shadows" type="checkbox" /> Shadows</label>
+        <label class="check"><input id="backdrop" type="checkbox" /> Backdrop trees</label>
+      </div>
+      <div class="row">
+        <button id="regrow">Regrow all</button>
+        <button id="clear">Clear all</button>
+      </div>
+      <p class="meta"><span id="pending"></span> · <span id="backend"></span></p>
+    </aside>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
