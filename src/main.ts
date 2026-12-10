@@ -285,6 +285,49 @@ async function main() {
     syncHtml();
   });
 
+  // ---------- Desktop: keyboard fly ----------
+  // W/A/S/D move across the ground relative to where the camera faces, E/Q rise and sink, Shift is faster.
+  // Camera and orbit target move together, so mouse orbiting keeps working around wherever you've flown to.
+  // e.code is the physical key, so the layout is the same on AZERTY/Dvorak keyboards.
+  const FLY_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ShiftLeft', 'ShiftRight']);
+  const held = new Set<string>();
+  // Letters belong to a focused text field or dropdown (type-ahead); sliders and checkboxes ignore them, and they
+  // keep focus after a click, so they must not swallow the fly keys.
+  const typing = () => {
+    const el = document.activeElement;
+    if (el instanceof HTMLSelectElement || el instanceof HTMLTextAreaElement) return true;
+    return el instanceof HTMLInputElement && !['range', 'checkbox', 'radio', 'button'].includes(el.type);
+  };
+  window.addEventListener('keydown', (e) => {
+    if (!FLY_KEYS.has(e.code) || e.ctrlKey || e.metaKey || e.altKey || typing()) return;
+    held.add(e.code);
+  });
+  window.addEventListener('keyup', (e) => held.delete(e.code));
+  window.addEventListener('blur', () => held.clear()); // a key released while the tab is unfocused never sends keyup
+  const flyForward = new THREE.Vector3();
+  const flyRight = new THREE.Vector3();
+  const flyMove = new THREE.Vector3();
+  const FLY_SPEED = 4; // m/s
+  const FLY_MIN_HEIGHT = 0.3; // keeps the camera above the lawn
+  function fly(dt: number) {
+    if (held.size === 0) return;
+    camera.getWorldDirection(flyForward).setY(0);
+    if (flyForward.lengthSq() < 1e-6) return; // looking straight down: no horizontal heading
+    flyForward.normalize();
+    flyRight.crossVectors(flyForward, camera.up).normalize();
+    const axis = (pos: string, neg: string) => (held.has(pos) ? 1 : 0) - (held.has(neg) ? 1 : 0);
+    flyMove
+      .copy(flyForward).multiplyScalar(axis('KeyW', 'KeyS'))
+      .addScaledVector(flyRight, axis('KeyD', 'KeyA'))
+      .setY(axis('KeyE', 'KeyQ'));
+    if (flyMove.lengthSq() === 0) return;
+    const fast = held.has('ShiftLeft') || held.has('ShiftRight') ? 3 : 1;
+    flyMove.normalize().multiplyScalar(FLY_SPEED * fast * dt);
+    flyMove.y = Math.max(flyMove.y, FLY_MIN_HEIGHT - camera.position.y);
+    camera.position.add(flyMove);
+    orbit.target.add(flyMove);
+  }
+
   // ---------- HTML panel (non-XR) ----------
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const speciesSel = $<HTMLSelectElement>('species');
@@ -347,6 +390,7 @@ async function main() {
     savedCam.pos.copy(camera.position);
     savedCam.target.copy(orbit.target);
     orbit.enabled = false;
+    held.clear(); // keyboard fly is desktop-only; don't carry a held key through the session and drift on exit
     camera.position.set(0, 0, 0);
     camera.rotation.set(0, 0, 0);
     dolly.position.set(0, 0, 4);
@@ -404,6 +448,7 @@ async function main() {
     if (renderer.xr.isPresenting) {
       xrControls.update(dt);
     } else {
+      fly(dt);
       orbit.update();
       const tagged = hoverAim?.plant?.entry ?? htmlSelected;
       showTag(tagged ?? null, hoverAim?.plant?.point ?? (htmlSelected ? htmlSelected.root.clone().setY(1.5) : null));

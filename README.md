@@ -42,7 +42,9 @@ with it.
 ### Phone / desktop
 
 Tap or click the lawn to plant. Tap a plant to select it, then use the Growth slider (or ← → / `[` `]` on a keyboard;
-Delete removes it). Drag to orbit, pinch or scroll to zoom. On a phone, the **Panel** button shows or hides the controls.
+Delete removes it). Drag to orbit, pinch or scroll to zoom. On a keyboard, W A S D fly across the garden in the
+direction you're facing, E and Q rise and sink, and Shift goes faster; the orbit centre travels with you. On a phone,
+the **Panel** button shows or hides the controls.
 
 ## Running it
 
