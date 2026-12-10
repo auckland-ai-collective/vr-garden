@@ -1,0 +1,22 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "aaic-garden",
+	"compatibility_date": "2026-12-10",
+	"account_id": "9095ee3415dc7ee4e497da2a3c8d1992", // Sygnal (holds the aaic.nz zone)
+
+	// Assets-only Worker: `npm run build` writes a fully static site to dist/, so there is no
+	// `main` script. WebXR needs a secure context, which the custom domain's HTTPS provides.
+	"assets": {
+		"directory": "./dist"
+	},
+
+	"observability": {
+		"enabled": true
+	},
+
+	// `custom_domain` makes wrangler create the proxied DNS record and certificate for the
+	// hostname on deploy. The aaic.nz zone must already be on the account above.
+	"routes": [
+		{ "pattern": "garden.aaic.nz", "custom_domain": true }
+	]
+}
