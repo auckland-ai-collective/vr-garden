@@ -49,7 +49,7 @@ the **Panel** button shows or hides the controls.
 ## Running it
 
 ```bash
-git clone --recurse-submodules https://github.com/sygnaltech/vr-garden.git
+git clone --recurse-submodules https://github.com/auckland-ai-collective/vr-garden.git
 ```
 
 ```bash
