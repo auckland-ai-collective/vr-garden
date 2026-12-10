@@ -1,7 +1,7 @@
 {
-  "name": "3js-env",
+  "name": "vr-garden",
   "private": true,
-  "version": "0.1.2",
+  "version": "0.1.3",
   "license": "MIT",
   "type": "module",
   "scripts": {

@@ -1,4 +1,4 @@
-# 3js-env
+# vr-garden
 
 A WebXR garden for testing how realistic a fully immersive three.js environment can get, and what
 [tree.js](https://github.com/sygnaltech/tree.js) can do. Point at the lawn, pick a tree, shrub or climber, and watch
@@ -49,11 +49,11 @@ the **Panel** button shows or hides the controls.
 ## Running it
 
 ```bash
-git clone --recurse-submodules https://github.com/sygnaltech/3js-env.git
+git clone --recurse-submodules https://github.com/sygnaltech/vr-garden.git
 ```
 
 ```bash
-cd 3js-env && npm install
+cd vr-garden && npm install
 ```
 
 ```bash
