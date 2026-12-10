@@ -113,3 +113,8 @@ src/
   env/textures.ts      procedural brick, wood and lawn textures
   ui/panel.ts          canvas-drawn in-headset panel and floating plant tag
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE). [tree.js](https://github.com/sygnaltech/tree.js) (in `vendor/tree.js`), three.js and
+three-mesh-bvh are also MIT and keep their own copyright notices.
